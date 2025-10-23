@@ -1,0 +1,16 @@
+{
+  "name": "sirius",
+  "private": true,
+  "packageManager": "yarn@4.10.3",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn dev:backend\" \"yarn dev:frontend\"",
+    "dev:backend": "yarn workspace backend start:dev",
+    "dev:frontend": "yarn workspace frontend start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
