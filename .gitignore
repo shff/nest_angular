@@ -16,7 +16,7 @@ node_modules
 #!.yarn/cache
 .pnp.*
 
-
+dist
 
 .nx/cache
 .nx/workspace-data
