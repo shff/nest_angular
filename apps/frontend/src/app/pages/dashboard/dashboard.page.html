@@ -1,0 +1,13 @@
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div *ngFor="let card of cards" hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">{{ card.title }}</h2>
+    </div>
+    <div hlmCardContent>
+      <p class="text-sm text-muted-foreground">{{ card.desc }}</p>
+      <div class="mt-4">
+        <a [routerLink]="card.route" hlmBtn>Open</a>
+      </div>
+    </div>
+  </div>
+</div>

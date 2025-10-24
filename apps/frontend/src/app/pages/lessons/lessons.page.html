@@ -1,0 +1,79 @@
+<div class="grid gap-6 lg:grid-cols-2">
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">Create Lesson</h2>
+    </div>
+    <div hlmCardContent>
+    <form [formGroup]="form" (ngSubmit)="create()" class="grid gap-3">
+      <label hlmFormField>
+        <span>Teacher</span>
+        <select hlmInput formControlName="teacherId">
+          <option value="">-- Choose --</option>
+          <option *ngFor="let t of (teachers$ | async) ?? []" [value]="t.id">
+            {{ t.firstName }} {{ t.lastName }}
+          </option>
+        </select>
+      </label>
+      <label hlmFormField>
+        <span>Student</span>
+        <select hlmInput formControlName="studentId">
+          <option value="">-- Choose --</option>
+          <option *ngFor="let s of (students$ | async) ?? []" [value]="s.id">
+            {{ s.firstName }} {{ s.lastName }}
+          </option>
+        </select>
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label hlmFormField>
+          <span>Start time</span>
+          <input hlmInput type="datetime-local" formControlName="startTime" />
+        </label>
+        <label hlmFormField>
+          <span>End time</span>
+          <input hlmInput type="datetime-local" formControlName="endTime" />
+        </label>
+      </div>
+      <label hlmFormField>
+        <span>Subject</span>
+        <input hlmInput formControlName="subject" />
+      </label>
+      <div>
+        <button hlmBtn type="submit" [disabled]="form.invalid">Create</button>
+      </div>
+    </form>
+    </div>
+  </section>
+
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">Lessons</h2>
+    </div>
+    <div hlmCardContent>
+      <table hlmTable>
+        <thead hlmThead>
+          <tr hlmTr>
+            <th hlmTh>Subject</th>
+            <th hlmTh>Teacher</th>
+            <th hlmTh>Student</th>
+            <th hlmTh>Start</th>
+            <th hlmTh>End</th>
+            <th hlmTh class="w-24 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTbody>
+          <tr hlmTr *ngFor="let l of (lessons$ | async) ?? []">
+            <td hlmTd>{{ l.subject || 'Lesson' }}</td>
+            <td hlmTd class="text-xs text-muted-foreground">{{ l.teacherId }}</td>
+            <td hlmTd class="text-xs text-muted-foreground">{{ l.studentId }}</td>
+            <td hlmTd>{{ l.startTime }}</td>
+            <td hlmTd>{{ l.endTime }}</td>
+            <td hlmTd class="text-right">
+              <button hlmBtn variant="destructive" (click)="delete(l.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+s

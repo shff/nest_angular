@@ -1,0 +1,41 @@
+<div hlmSidebarWrapper>
+  <hlm-sidebar variant="inset" collapsible="icon">
+    <div class="flex h-full flex-col">
+      <div hlmSidebarHeader>
+        <div class="px-4 py-3 text-base font-semibold">Sirius</div>
+      </div>
+
+      <div hlmSidebarContent>
+        <div hlmSidebarGroup>
+          <div hlmSidebarGroupLabel>Navigation</div>
+          <div hlmSidebarGroupContent>
+            <ul hlmSidebarMenu class="list-none p-0 m-0">
+              <li hlmSidebarMenuItem *ngFor="let item of menuItems">
+                <a [routerLink]="item.route" hlmSidebarMenuButton>
+                  {{ item.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div hlmSidebarFooter>
+        <div class="px-4 py-3 text-xs text-muted-foreground">
+          Mock mode UI
+        </div>
+      </div>
+    </div>
+  </hlm-sidebar>
+
+  <main hlmSidebarInset>
+    <header class="sticky top-0 z-10 h-14 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 flex items-center gap-2 px-4">
+      <button hlmSidebarTrigger></button>
+      <h1 class="text-lg font-semibold">{{ title }}</h1>
+    </header>
+
+    <section class="p-6 md:p-8 w-full">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

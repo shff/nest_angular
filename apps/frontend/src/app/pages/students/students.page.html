@@ -1,0 +1,79 @@
+<div class="grid gap-6">
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">Students</h2>
+      <div class="ml-auto">
+        <button hlmBtn (click)="studentSheet?.open()">Add Student</button>
+      </div>
+    </div>
+    <div hlmCardContent>
+      <table hlmTable>
+        <thead hlmThead>
+          <tr hlmTr>
+            <th hlmTh>Name</th>
+            <th hlmTh>Email</th>
+            <th hlmTh>Instrument</th>
+            <th hlmTh>Skill</th>
+            <th hlmTh class="w-24 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTbody>
+          <tr hlmTr *ngFor="let s of (students$ | async) ?? []">
+            <td hlmTd>{{ s.firstName }} {{ s.lastName }}</td>
+            <td hlmTd class="text-xs text-muted-foreground">{{ s.email }}</td>
+            <td hlmTd>{{ s.instrument || '—' }}</td>
+            <td hlmTd class="capitalize">{{ s.skillLevel || '—' }}</td>
+            <td hlmTd class="text-right">
+              <button hlmBtn variant="destructive" (click)="delete(s.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Dialog Sheet for Create Student -->
+  <hlm-sheet #studentSheet="hlmSheet" side="right">
+    <hlm-sheet-content *brnSheetContent class="right-0 top-0 h-full w-full sm:max-w-md p-6 border-l">
+      <hlm-sheet-header>
+        <h3 hlmSheetTitle>Add Student</h3>
+        <p hlmSheetDescription>Fill in the student details below.</p>
+      </hlm-sheet-header>
+      <form [formGroup]="form" (ngSubmit)="create()" class="grid gap-3">
+        <div class="grid grid-cols-2 gap-3">
+          <label hlmFormField>
+            <span>First name</span>
+            <input hlmInput formControlName="firstName" />
+          </label>
+          <label hlmFormField>
+            <span>Last name</span>
+            <input hlmInput formControlName="lastName" />
+          </label>
+        </div>
+        <label hlmFormField>
+          <span>Email</span>
+          <input hlmInput type="email" formControlName="email" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label hlmFormField>
+            <span>Instrument</span>
+            <input hlmInput formControlName="instrument" />
+          </label>
+          <label hlmFormField>
+            <span>Skill level</span>
+            <select hlmInput formControlName="skillLevel">
+              <option value="">-- Choose --</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+        </div>
+        <hlm-sheet-footer class="mt-2 flex items-center justify-end gap-2">
+          <button hlmBtn variant="secondary" type="button" (click)="studentSheet?.close()">Cancel</button>
+          <button hlmBtn type="submit" [disabled]="form.invalid">Create</button>
+        </hlm-sheet-footer>
+      </form>
+    </hlm-sheet-content>
+  </hlm-sheet>
+</div>

@@ -1,0 +1,40 @@
+<div class="grid gap-6">
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">Select Teacher</h2>
+    </div>
+    <div hlmCardContent>
+      <label hlmFormField>
+        <span>Teacher</span>
+        <select hlmInput (change)="setTeacher($any($event.target).value)">
+          <option value="">-- Choose --</option>
+          <option *ngFor="let t of (teachers$ | async) ?? []" [value]="t.id">
+            {{ t.firstName }} {{ t.lastName }} ({{ t.instrument || '—' }})
+          </option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 class="text-base font-semibold">Students</h2>
+    </div>
+    <div hlmCardContent>
+      <p class="text-sm text-muted-foreground mb-3">Toggle assignment for the selected teacher.</p>
+      <div class="divide-y">
+      <div class="py-2 flex items-center justify-between" *ngFor="let s of (students$ | async) ?? []">
+        <div>
+          <div class="font-medium">{{ s.firstName }} {{ s.lastName }}</div>
+          <div class="text-xs text-muted-foreground">
+            Current: {{ s.teacherId || 'Unassigned' }}
+          </div>
+        </div>
+        <button hlmBtn (click)="toggle(s)" [disabled]="!selectedTeacherId()">
+          {{ isAssigned(s) ? 'Unassign' : 'Assign' }}
+        </button>
+      </div>
+    </div>
+    </div>
+  </section>
+</div>
